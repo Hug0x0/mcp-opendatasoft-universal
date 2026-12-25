@@ -5,7 +5,7 @@
   "mcpServers": {
     "opendatasoft-universal": {
       "command": "npx",
-      "args": ["mcp-opendatasoft-universal"]
+      "args": ["-y", "mcp-opendatasoft-universal"]
     }
   }
 }

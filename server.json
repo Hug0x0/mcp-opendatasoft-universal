@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Hug0x0/mcp-opendatasoft-universal",
+  "title": "Opendatasoft Universal",
+  "description": "Query any Opendatasoft portal: catalog search, records, aggregates and schemas.",
+  "repository": {
+    "url": "https://github.com/Hug0x0/mcp-opendatasoft-universal",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-opendatasoft-universal",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

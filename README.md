@@ -10,6 +10,14 @@ Core tools include catalog search, dataset inspection, record queries, aggregate
 
 ## Install
 
+Requires Node.js 20+.
+
+```bash
+claude mcp add opendatasoft-universal -- npx -y mcp-opendatasoft-universal
+```
+
+From source:
+
 ```bash
 npm install
 npm run build
@@ -24,7 +32,7 @@ npm run dev
   "mcpServers": {
     "opendatasoft-universal": {
       "command": "npx",
-      "args": ["mcp-opendatasoft-universal"]
+      "args": ["-y", "mcp-opendatasoft-universal"]
     }
   }
 }
