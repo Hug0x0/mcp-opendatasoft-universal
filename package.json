@@ -1,6 +1,6 @@
 {
   "name": "mcp-opendatasoft-universal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "io.github.Hug0x0/mcp-opendatasoft-universal",
   "description": "Universal MCP server for querying any OpenDataSoft Explore v2.1 portal.",
   "type": "module",
