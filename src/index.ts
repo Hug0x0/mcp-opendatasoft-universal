@@ -69,6 +69,11 @@ function textFromHtml(html: string): string {
     .trim();
 }
 
+/** Quotes a text for an Opendatasoft query: the API refuses a doubled quote and wants a backslash. */
+function quote(value: string): string {
+  return `'${value.replace(/[\\']/g, '\\$&')}'`;
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -187,7 +192,7 @@ server.tool('opendatasoft_universal_search_catalog', 'Search any OpenDataSoft Ex
 }, async ({ portal_url, query, limit }) => {
   try {
     const url = new URL(`${normalizePortalUrl(portal_url)}/api/explore/v2.1/catalog/datasets`);
-    url.searchParams.set('where', `search('${query.replace(/'/g, "''")}')`);
+    url.searchParams.set('where', `search(${quote(query)})`);
     url.searchParams.set('limit', String(limit));
     return jsonResult({ portal_url, query, result: await fetchJson<Record<string, unknown>>(url.toString()) });
   } catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to search OpenDataSoft catalog'); }
@@ -199,7 +204,7 @@ server.tool('opendatasoft_universal_inspect_dataset', 'Inspect one dataset schem
 }, async ({ portal_url, dataset }) => {
   try {
     const url = new URL(`${normalizePortalUrl(portal_url)}/api/explore/v2.1/catalog/datasets`);
-    url.searchParams.set('where', `dataset_id = '${dataset.replace(/'/g, "''")}'`);
+    url.searchParams.set('where', `dataset_id = ${quote(dataset)}`);
     url.searchParams.set('limit', '1');
     return jsonResult({ portal_url, dataset, result: await fetchJson<Record<string, unknown>>(url.toString()) });
   } catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to inspect dataset'); }
@@ -269,7 +274,7 @@ server.tool('opendatasoft_universal_check_schema', 'Compare expected field names
 }, async ({ portal_url, dataset, expected_fields }) => {
   try {
     const url = new URL(`${normalizePortalUrl(portal_url)}/api/explore/v2.1/catalog/datasets`);
-    url.searchParams.set('where', `dataset_id = '${dataset.replace(/'/g, "''")}'`);
+    url.searchParams.set('where', `dataset_id = ${quote(dataset)}`);
     url.searchParams.set('limit', '1');
     const metadata = await fetchJson<{ results?: Array<{ fields?: Array<{ name?: string; type?: string; label?: string }> }> }>(url.toString());
     const fields = metadata.results?.[0]?.fields ?? [];
